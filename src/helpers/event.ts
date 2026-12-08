@@ -21,9 +21,9 @@ interface CreateBody {
 interface EditBody {
   title?: string;
   org?: string;
-  date?: string;
-  start?: string;
-  end?: string;
+  date: string;
+  start: string;
+  end: string;
   bldg?: string;
   room?: string;
   email?: string;
@@ -67,8 +67,8 @@ export interface EditObj {
   accepted: number;
   title?: string;
   org?: string;
-  startTime?: number;
-  endTime?: number;
+  startTime: number;
+  endTime: number;
   loc?: string;
   description?: string;
   tags?: string[];
@@ -105,17 +105,12 @@ function getImagePreset(tags: string[]): string {
 }
 
 export function validateEditReq(body: EditBody): EditObj | string {
-  let startDate: Date | undefined;
-  let endDate: Date | undefined;
+  const offset = getOffset(TZ);
+  const startDate = new Date(`${body.date}T${timeMap[body.start]}${offset}`);
+  const endDate = new Date(`${body.date}T${timeMap[body.end]}${offset}`);
 
-  if (body.start && body.end) {
-    const offset = getOffset(TZ);
-    startDate = new Date(`${body.date}T${timeMap[body.start]}${offset}`);
-    endDate = new Date(`${body.date}T${timeMap[body.end]}${offset}`);
-
-    if (startDate >= endDate) {
-      return 'Invalid times';
-    }
+  if (startDate >= endDate) {
+    return 'Invalid times';
   }
 
   let tags: string[] = [];

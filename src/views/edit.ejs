@@ -43,24 +43,22 @@
           <textarea
             class="event-name"
             id="title"
-            placeholder="Event Name"
+            placeholder="<%= event.title %>"
             autocorrect="off"
             autocapitalize="off"
             spellcheck="false"
-          ><%= event.title %></textarea>
+          ></textarea>
 
           <div class="organizer">
             <label for="org">By</label>
             <textarea
               class="event-org"
               id="org"
-              placeholder="Org Name"
+              placeholder="<%= event.org %>"
               autocorrect="off"
               autocapitalize="off"
               spellcheck="false"
-            >
-<%= event.org %></textarea
-            >
+            ></textarea>
           </div>
 
           <%
@@ -150,9 +148,9 @@
               type="text"
               class="email-input"
               id="email-text"
-              placeholder="Your Email (not shared)"
-              value="<%= event.email %>"
+              placeholder="<%= event.email %>"
             />
+            <!-- placeholder="Your Email (not shared)" -->
           </div>
 
           <div class="desc">
@@ -174,10 +172,8 @@
             <textarea
               class="event-desc"
               id="desc-text"
-              placeholder="Description (Optional)"
-            >
-<%= event.desc %></textarea
-            >
+              placeholder="<%= event.desc %>"
+            ></textarea>
           </div>
 
           <div class="tags">

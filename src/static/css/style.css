@@ -349,7 +349,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1rem;
+  padding-block: 1rem;
 }
 
 .event-desc p {

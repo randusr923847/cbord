@@ -50,23 +50,9 @@ router.post('/:id/edit', async (req, res) => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { id: _, accepted: __, ...updatedObj } = obj;
 
-      const result = await Event.updateOne(
-        { id: id },
-        {
-          $set: {
-            image: updatedObj.image,
-            title: updatedObj.title,
-            org: updatedObj.org,
-            startTime: updatedObj.startTime,
-            endTime: updatedObj.endTime,
-            loc: updatedObj.loc,
-            description: updatedObj.description,
-            tags: updatedObj.tags,
-            email: updatedObj.email,
-          },
-        },
-        { ignoreUndefined: true },
-      );
+      const result = await Event.updateOne({ id: id }, updatedObj, {
+        ignoreUndefined: true,
+      });
       console.log(result);
       res.json({ success: result.modifiedCount == 1 });
     }

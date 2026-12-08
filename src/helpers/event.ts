@@ -18,6 +18,21 @@ interface CreateBody {
   image?: string;
 }
 
+interface EditBody {
+  title?: string;
+  org?: string;
+  date: string;
+  start: string;
+  end: string;
+  bldg?: string;
+  room?: string;
+  email?: string;
+  desc?: string;
+  tags?: string[];
+  image_type?: string;
+  image?: string;
+}
+
 interface uploadBody {
   title: string;
   org: string;
@@ -47,6 +62,21 @@ export interface EventObj {
   submitTime: number;
 }
 
+export interface EditObj {
+  id: string;
+  accepted: number;
+  title?: string;
+  org?: string;
+  startTime: number;
+  endTime: number;
+  loc?: string;
+  description?: string;
+  tags?: string[];
+  email?: string;
+  image?: string;
+  submitTime?: number;
+}
+
 interface CliEvent {
   id: string;
   title: string;
@@ -72,6 +102,61 @@ function getImagePreset(tags: string[]): string {
   }
 
   return base + tags[0].toLowerCase() + '.png';
+}
+
+export function validateEditReq(body: EditBody): EditObj | string {
+  const offset = getOffset(TZ);
+  const startDate = new Date(`${body.date}T${timeMap[body.start]}${offset}`);
+  const endDate = new Date(`${body.date}T${timeMap[body.end]}${offset}`);
+
+  if (startDate >= endDate) {
+    return 'Invalid times';
+  }
+
+  let tags: string[] = [];
+
+  if (body.tags) {
+    tags = body.tags.filter((item) => allowedTags.includes(item)).slice(0, 3);
+  }
+
+  let loc = body.bldg;
+
+  if (loc && body.room) {
+    loc += ' ' + body.room;
+  } else if (!loc) {
+    loc = body.room;
+  }
+
+  let image: string | undefined;
+
+  if (body.image) {
+    if (!body.image_type) {
+      return 'No image type';
+    }
+
+    if (body.image.length > FILE_LIMIT + 500 * 1024) {
+      return 'Image too big';
+    }
+
+    image = body.image_type + '|' + body.image;
+  }
+
+  const ret: EditObj = {
+    id: 'unset',
+    accepted: 0,
+    title: body.title,
+    org: body.org,
+    startTime: startDate?.getTime(),
+    endTime: endDate?.getTime(),
+    loc: loc,
+    description: body.desc,
+    tags: tags,
+    email: body.email,
+    image: image,
+    submitTime: Date.now(),
+  };
+
+  return ret;
 }
 
 export function validateCreateReq(body: CreateBody): EventObj | string {
@@ -265,7 +350,7 @@ export function eventParser(
 
   let image = '';
 
-  if (data.image.includes('|')) {
+  if (data.image && data.image.includes('|')) {
     image = `/api/event/img/${data.id}`;
   } else {
     image = data.image;

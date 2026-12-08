@@ -42,15 +42,25 @@ submit.onclick = async function () {
   formError.style.display = 'none';
   let data = {};
 
-  data.title = titleInput.value;
-  data.org = orgInput.value;
+  if (titleInput.value.length > 0) {
+    data.title = titleInput.value;
+  }
+  if (orgInput.value.length > 0) {
+    data.org = orgInput.value;
+  }
   data.date = dateInput.value;
   data.start = startTimeInput.value;
   data.end = endTimeInput.value;
   data.bldg = bldgInput.value;
-  data.room = roomInput.value;
-  data.email = emailInput.value;
-  data.desc = descInput.value;
+  if (roomInput.value.length > 0) {
+    data.room = roomInput.value;
+  }
+  if (emailInput.value.length > 0) {
+    data.email = emailInput.value;
+  }
+  if (descInput.value.length > 0) {
+    data.desc = descInput.value;
+  }
   data.tags = tag_arr;
 
   if (fileInput.files.length > 0) {
@@ -226,13 +236,13 @@ function checkEmail(email) {
 
 function checkButton() {
   if (
-    titleInput.value &&
-    orgInput.value &&
+    // titleInput.value &&
+    // orgInput.value &&
     dateInput.value &&
     startTimeInput.value &&
     endTimeInput.value &&
-    (bldgInput.value || roomInput.value) &&
-    checkEmail(emailInput.value)
+    bldgInput.value /*|| roomInput.value */ &&
+    (checkEmail(emailInput.value) || emailInput.value.length == 0)
   ) {
     submit.removeAttribute('disabled');
   } else {

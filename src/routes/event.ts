@@ -2,6 +2,7 @@ import express from 'express';
 import Event from '../models/event';
 import {
   validateCreateReq,
+  validateEditReq,
   orderByDate,
   EventObj,
   validateUploadEvents,
@@ -40,16 +41,18 @@ router.post('/:id/edit', async (req, res) => {
   const id = req.params.id;
 
   if (req.session.auth && (await checkMod(req.session.usr as string))) {
-    const obj = validateCreateReq(req.body);
+    const obj = validateEditReq(req.body);
 
     if (typeof obj === 'string') {
-      console.log(`Event creation aborted because: ${obj}`);
+      console.log(`Event Editing aborted because: ${obj}`);
       res.json({ success: false, reason: obj });
     } else {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { id: _, accepted: __, ...updatedObj } = obj;
 
-      const result = await Event.updateOne({ id: id }, updatedObj);
+      const result = await Event.updateOne({ id: id }, updatedObj, {
+        ignoreUndefined: true,
+      });
       console.log(result);
       res.json({ success: result.modifiedCount == 1 });
     }
